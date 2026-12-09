@@ -670,11 +670,19 @@ message_t *Msg_CreateVoiceMsg(uint8_t *data, int size)
 message_t *Msg_networkToMessage(uint8_t *data, int size)
 {
 	message_t *msg = NULL;
-	uint8_t *msgData = &data[6];
+	uint8_t *msgData;
 	int messageType, msgLen;
-	(void)size;
+
+	/* Never trust the length field: the caller's buffer is authoritative. */
+	if (data == NULL || size < PREAMBLE_SIZE)
+		return NULL;
 
 	Msg_getPreamble(data, &messageType, &msgLen);
+	if (msgLen < 0 || msgLen > size - PREAMBLE_SIZE) {
+		Log_warn("Message length %d exceeds buffer size %d", msgLen, size);
+		return NULL;
+	}
+	msgData = &data[PREAMBLE_SIZE];
 
 	Log_debug("Message type %d size %d", messageType, msgLen);
 	//dumpmsg(data, size);
