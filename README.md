@@ -21,6 +21,8 @@ sudo cmake --install build
 
 `-DSSL` selects the TLS implementation: `openssl` (default, also LibreSSL), `mbedtls`, or `gnutls`.
 
+`ctest --test-dir build` runs the unit and integration tests. With the Unix Makefiles generator, `make -C build test` does the same.
+
 To list the other configuration options and their current values, run `cmake -LH build` after configuring, or edit them interactively with `ccmake build` or `cmake-gui`.
  
 ## Contributors

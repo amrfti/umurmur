@@ -26,6 +26,7 @@ COPY CMakeLists.txt .
 COPY cmake cmake
 COPY umurmur.conf.example .
 COPY src src
+COPY tests tests
 
 RUN \
 	for s in mbedtls openssl gnutls; do \

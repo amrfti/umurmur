@@ -7,6 +7,7 @@ on:
     branches: [master]
     paths:
       - src/**
+      - tests/**
       - cmake/**
       - CMakeLists.txt
       - hack/**
@@ -15,6 +16,7 @@ on:
     types: [opened, synchronize]
     paths:
       - src/**
+      - tests/**
       - cmake/**
       - CMakeLists.txt
       - hack/**

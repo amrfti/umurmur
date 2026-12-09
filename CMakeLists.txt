@@ -54,13 +54,17 @@ int main(void) { return sched_get_priority_min(SCHED_RR); }
 " POSIX_PRIORITY_SCHEDULING)
 cmake_pop_check_state()
 
+include(CTest)
 add_subdirectory(src)
 
-enable_testing()
-add_test(NAME umurmurd-help COMMAND $<TARGET_FILE:umurmurd> -h)
-set_tests_properties(umurmurd-help PROPERTIES
-  PASS_REGULAR_EXPRESSION "Usage: umurmurd"
-)
+if(BUILD_TESTING)
+  add_subdirectory(tests)
+
+  add_test(NAME umurmurd-help COMMAND $<TARGET_FILE:umurmurd> -h)
+  set_tests_properties(umurmurd-help PROPERTIES
+    PASS_REGULAR_EXPRESSION "Usage: umurmurd"
+  )
+endif()
 
 install(
   FILES "umurmur.conf.example"
